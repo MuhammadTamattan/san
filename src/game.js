@@ -279,6 +279,10 @@ window.addEventListener('keydown', e => {
       state.selectedBridge = 1;
     } else if (e.code === 'KeyR') {
       loadLevel(state.levelIndex);
+    } else if (e.code === 'KeyM') {
+      const muted = sound.toggleMute();
+      btnMuteHud.textContent = muted ? '🔇' : '🔊';
+      btnMuteHud.classList.toggle('muted', muted);
     }
   } else if (state.screen === 'gameover' && e.code === 'KeyR') {
     loadLevel(state.levelIndex);
