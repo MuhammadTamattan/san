@@ -505,9 +505,13 @@ function drawBackground(w, h) {
   // Ambient dust motes
   for (const m of state.ambientMotes) {
     ctx.fillStyle = `rgba(230, 184, 92, ${m.alpha})`;
-    ctx.beginPath();
-    ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-    ctx.fill();
+    if (Math.abs(state.windForce) > 0.015) {
+      ctx.fillRect(m.x, m.y, m.r * 5, 1.5);
+    } else {
+      ctx.beginPath();
+      ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
   }
 }
 
