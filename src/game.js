@@ -571,6 +571,10 @@ function draw() {
     const by = bounds.y;
     const isSelected = idx === state.selectedBridge;
 
+    if (isSelected) {
+      ctx.shadowColor = '#e6b85c';
+      ctx.shadowBlur = 16;
+    }
     ctx.fillStyle = isSelected ? '#e6b85c' : '#8c6239';
     ctx.strokeStyle = isSelected ? '#fff3d6' : '#d4a359';
     ctx.lineWidth = 2;
