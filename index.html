@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G1406: GLYPH MONOCHORD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Top HUD -->
+    <header id="hud" class="hidden">
+      <div class="hud-left">
+        <div class="hud-badge" id="hud-level">LEVEL 1</div>
+        <div class="hud-title" id="hud-level-name">THE FIRST HARMONIC</div>
+      </div>
+
+      <div class="hud-center">
+        <div class="hud-objective-label">OBJECTIVE</div>
+        <div class="hud-objective" id="hud-objective">Divide the string into 1 : 1</div>
+      </div>
+
+      <div class="hud-right">
+        <div class="hud-stat">
+          <span class="stat-label">CURRENT RATIO</span>
+          <span class="stat-value mono" id="hud-ratio">1.00 : 1.00</span>
+        </div>
+        <div class="hud-stat">
+          <span class="stat-label">INTEGRITY</span>
+          <span class="stat-value" id="hud-integrity">♦ ♦ ♦</span>
+        </div>
+        <button id="btn-restart-hud" class="icon-btn" title="Restart Level (R)">↻</button>
+      </div>
+    </header>
+
+    <!-- Bottom Controls Bar -->
+    <footer id="controls-bar" class="hidden">
+      <div class="controls-hint">
+        <span><kbd>←</kbd><kbd>→</kbd> or <strong>Drag</strong> Bridge</span>
+        <span class="sep">•</span>
+        <span><kbd>Tab</kbd> Switch Bridge</span>
+        <span class="sep">•</span>
+        <span><kbd>Space</kbd> Pluck String</span>
+        <span class="sep">•</span>
+        <span><kbd>R</kbd> Restart</span>
+      </div>
+      <div class="controls-actions">
+        <div id="feedback-pill" class="feedback-pill">Align the bridge to the target ratio</div>
+        <button id="btn-pluck" class="primary-btn">PLUCK [SPACE]</button>
+      </div>
+    </footer>
+
+    <!-- Title Screen -->
+    <div id="screen-title" class="overlay-screen">
+      <div class="panel">
+        <div class="eyebrow">G1406 • ACOUSTIC PHYSICS PUZZLE</div>
+        <h1 class="game-title">GLYPH MONOCHORD</h1>
+        <p class="subtitle">
+          Tune the ancient sandstone monochord by sliding sacred bridges to divide the glowing strings into exact harmonic ratios.
+        </p>
+        <div class="rules-grid">
+          <div class="rule-card">
+            <div class="rule-icon">☥</div>
+            <div class="rule-text"><strong>Slide Bridges</strong><br />Drag with mouse or use Arrow / A-D keys</div>
+          </div>
+          <div class="rule-card">
+            <div class="rule-icon">〰</div>
+            <div class="rule-text"><strong>Pluck to Resonate</strong><br />Press Space or click Pluck when aligned</div>
+          </div>
+          <div class="rule-card">
+            <div class="rule-icon">👁</div>
+            <div class="rule-text"><strong>Avoid Sentries &amp; Wind</strong><br />Don't pluck near sentries or miss ratios</div>
+          </div>
+        </div>
+        <button id="btn-start" class="primary-btn large">BEGIN TRIAL</button>
+      </div>
+    </div>
+
+    <!-- Victory Screen -->
+    <div id="screen-victory" class="overlay-screen hidden">
+      <div class="panel">
+        <div class="eyebrow success">HARMONIC LOCK ACHIEVED</div>
+        <h2 id="victory-title">TRIAL COMPLETE</h2>
+        <p id="victory-desc" class="subtitle">The monolith resonates with pure golden light.</p>
+        <div class="btn-row">
+          <button id="btn-next-level" class="primary-btn large">NEXT LEVEL</button>
+          <button id="btn-replay-victory" class="secondary-btn large">REPLAY</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="screen-gameover" class="overlay-screen hidden">
+      <div class="panel danger-panel">
+        <div class="eyebrow danger">DISSONANCE DETECTED</div>
+        <h2 id="gameover-title">TRIAL FAILED</h2>
+        <p id="gameover-reason" class="subtitle">The sentry was awakened by the vibration.</p>
+        <div class="btn-row">
+          <button id="btn-retry" class="primary-btn large">INSTANT RESTART [R]</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/game.js"></script>
+</body>
+</html>
