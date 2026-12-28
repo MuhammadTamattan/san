@@ -28,7 +28,19 @@ const btnRestartHud = document.getElementById('btn-restart-hud');
 const btnMuteHud = document.getElementById('btn-mute-hud');
 const btnPluck = document.getElementById('btn-pluck');
 
-// Level Definitions
+/**
+ * @typedef {Object} LevelConfig
+ * @property {number} id
+ * @property {string} name
+ * @property {string} objective
+ * @property {number[]} targetPositions
+ * @property {number} tolerance
+ * @property {number[]} initialBridges
+ * @property {boolean} windEnabled
+ * @property {Array<Object>} sentries
+ * @property {string} victoryDesc
+ */
+/** @type {LevelConfig[]} */
 const LEVELS = [
   {
     id: 1,
