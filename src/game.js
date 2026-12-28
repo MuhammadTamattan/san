@@ -380,7 +380,10 @@ canvas.addEventListener('touchend', () => {
 });
 
 // UI Buttons
-btnStart.addEventListener('click', () => loadLevel(0));
+btnStart.addEventListener('click', () => {
+  sound.init();
+  loadLevel(0);
+});
 btnNextLevel.addEventListener('click', () => loadLevel(state.levelIndex + 1));
 btnReplayVictory.addEventListener('click', () => loadLevel(state.levelIndex));
 btnRetry.addEventListener('click', () => loadLevel(state.levelIndex));
