@@ -331,6 +331,38 @@ window.addEventListener('mouseup', () => {
   state.draggingBridge = -1;
 });
 
+canvas.addEventListener('touchstart', e => {
+  if (state.screen !== 'playing' || !e.touches.length) return;
+  const rect = canvas.getBoundingClientRect();
+  const mx = e.touches[0].clientX - rect.left;
+  const my = e.touches[0].clientY - rect.top;
+  const bounds = getMonochordBounds();
+  for (let i = 0; i < state.bridges.length; i++) {
+    const bx = bounds.leftX + state.bridges[i] * bounds.width;
+    if (Math.hypot(mx - bx, my - bounds.y) < 42) {
+      state.draggingBridge = i;
+      state.selectedBridge = i;
+      e.preventDefault();
+      return;
+    }
+  }
+}, { passive: false });
+
+canvas.addEventListener('touchmove', e => {
+  if (state.draggingBridge === -1 || state.screen !== 'playing' || !e.touches.length) return;
+  const rect = canvas.getBoundingClientRect();
+  const mx = e.touches[0].clientX - rect.left;
+  const bounds = getMonochordBounds();
+  let norm = Math.max(0.08, Math.min(0.92, (mx - bounds.leftX) / bounds.width));
+  state.bridges[state.draggingBridge] = norm;
+  updateHUD();
+  e.preventDefault();
+}, { passive: false });
+
+canvas.addEventListener('touchend', () => {
+  state.draggingBridge = -1;
+});
+
 // UI Buttons
 btnStart.addEventListener('click', () => loadLevel(0));
 btnNextLevel.addEventListener('click', () => loadLevel(state.levelIndex + 1));
