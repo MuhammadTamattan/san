@@ -530,6 +530,10 @@ function draw() {
     ctx.lineTo(tx, bounds.y + 36);
     ctx.stroke();
     ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.7)';
+    ctx.font = '11px JetBrains Mono, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(`${Math.round(t * 100)}%`, tx, bounds.y + 52);
   }
 
   // Draw Vibrating String Segments
