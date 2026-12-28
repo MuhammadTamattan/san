@@ -656,6 +656,8 @@ function draw() {
     ctx.fill();
 
     // Sentry Body
+    ctx.shadowColor = '#ef4444';
+    ctx.shadowBlur = 10 + Math.sin(performance.now() * 0.006) * 5;
     ctx.fillStyle = '#2b1b0f';
     ctx.strokeStyle = '#ef4444';
     ctx.lineWidth = 2;
