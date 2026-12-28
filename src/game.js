@@ -691,6 +691,7 @@ function draw() {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('👁', sx, sy + 1);
+    ctx.shadowBlur = 0;
   }
 
   // Draw Particles
