@@ -278,6 +278,7 @@ function triggerGameOver(reason) {
 
 // Input Handling
 window.addEventListener('keydown', e => {
+  if (e.code === 'Space') e.preventDefault();
   state.keys[e.code] = true;
   if (state.screen === 'playing') {
     if (e.code === 'Space' || e.code === 'Enter') {
