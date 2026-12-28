@@ -509,6 +509,16 @@ function draw() {
   drawMonolith(bounds.leftX, bounds.y, true);
   drawMonolith(bounds.rightX, bounds.y, false);
 
+  // Wind indicator (Level 2)
+  if (lvl.windEnabled) {
+    const dir = state.windForce >= 0 ? '→' : '←';
+    const strength = Math.min(100, Math.round((Math.abs(state.windForce) / 0.028) * 100));
+    ctx.fillStyle = 'rgba(230, 184, 92, 0.75)';
+    ctx.font = '13px JetBrains Mono, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(`DESERT WIND ${dir} ${strength}%`, w / 2, bounds.y - 175);
+  }
+
   // Draw Target Ratio Markers (subtle etched ticks)
   for (const t of lvl.targetPositions) {
     const tx = bounds.leftX + t * bounds.width;
