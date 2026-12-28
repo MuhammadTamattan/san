@@ -441,6 +441,12 @@ function drawBackground(w, h) {
   ctx.arc(sunX, sunY, 130, 0, Math.PI * 2);
   ctx.fill();
 
+  // Inner sun disc
+  ctx.fillStyle = 'rgba(245, 210, 130, 0.22)';
+  ctx.beginPath();
+  ctx.arc(sunX, sunY, 38, 0, Math.PI * 2);
+  ctx.fill();
+
   // Distant Dunes
   ctx.fillStyle = '#24160d';
   ctx.beginPath();
