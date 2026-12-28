@@ -6,6 +6,11 @@ class SoundEngine {
     this.muted = false;
   }
 
+  toggleMute() {
+    this.muted = !this.muted;
+    return this.muted;
+  }
+
   init() {
     if (!this.ctx) {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
