@@ -438,6 +438,18 @@ function update(dt) {
     }
   }
 
+  // Clamp bridge spacing so bridges never overlap
+  if (state.bridges.length === 2) {
+    const minGap = 0.06;
+    if (Math.abs(state.bridges[0] - state.bridges[1]) < minGap) {
+      if (state.selectedBridge === 0) {
+        state.bridges[0] = Math.max(0.08, state.bridges[1] - minGap);
+      } else {
+        state.bridges[1] = Math.min(0.92, state.bridges[0] + minGap);
+      }
+    }
+  }
+
   if (moved) updateHUD();
 
   // Vibration decay
