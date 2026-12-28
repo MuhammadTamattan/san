@@ -320,6 +320,9 @@ window.addEventListener('mousemove', e => {
   const bounds = getMonochordBounds();
   let norm = (mx - bounds.leftX) / bounds.width;
   norm = Math.max(0.08, Math.min(0.92, norm));
+  if (Math.abs(state.bridges[state.draggingBridge] - norm) > 0.012) {
+    sound.playSlide();
+  }
   state.bridges[state.draggingBridge] = norm;
   updateHUD();
 });
