@@ -109,7 +109,8 @@ function resize() {
 
 function initAmbientMotes() {
   state.ambientMotes = [];
-  for (let i = 0; i < 45; i++) {
+  const count = canvas.width < 720 ? 24 : 45;
+  for (let i = 0; i < count; i++) {
     state.ambientMotes.push({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
