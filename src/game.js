@@ -25,6 +25,7 @@ const btnNextLevel = document.getElementById('btn-next-level');
 const btnReplayVictory = document.getElementById('btn-replay-victory');
 const btnRetry = document.getElementById('btn-retry');
 const btnRestartHud = document.getElementById('btn-restart-hud');
+const btnMuteHud = document.getElementById('btn-mute-hud');
 const btnPluck = document.getElementById('btn-pluck');
 
 // Level Definitions
@@ -333,6 +334,11 @@ btnNextLevel.addEventListener('click', () => loadLevel(state.levelIndex + 1));
 btnReplayVictory.addEventListener('click', () => loadLevel(state.levelIndex));
 btnRetry.addEventListener('click', () => loadLevel(state.levelIndex));
 btnRestartHud.addEventListener('click', () => loadLevel(state.levelIndex));
+btnMuteHud.addEventListener('click', () => {
+  const muted = sound.toggleMute();
+  btnMuteHud.textContent = muted ? '🔇' : '🔊';
+  btnMuteHud.classList.toggle('muted', muted);
+});
 btnPluck.addEventListener('click', () => pluckString());
 
 // Main Update Loop
